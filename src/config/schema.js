@@ -41,10 +41,12 @@ const userSchema = new mongoose.Schema(
 const connectionrequestSchema = new mongoose.Schema({
   fromuserid: {
     type: mongoose.Schema.Types.ObjectId,
+    ref : 'User',
     require: true,
   },
   touserid: {
     type: mongoose.Schema.Types.ObjectId,
+    ref : 'User',
     require: true,
   },
   status: {

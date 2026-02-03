@@ -21,11 +21,11 @@ connectionrequestRouter.post(
       });
 
       const isUserExist = await User.findById(touserid);
-      if(!isUserExist){
+      if (!isUserExist) {
         throw new Error("User doesnot Exist");
       }
 
-      if(existingRequest){
+      if (existingRequest) {
         throw new Error("Connection Request Already Exist");
       }
       if (allowedStatus.includes(status)) {
@@ -48,5 +48,35 @@ connectionrequestRouter.post(
     }
   },
 );
+
+connectionrequestRouter.post(
+  "/request/review/:status/:requestid",
+  userAuth,
+  async (req, res) => {
+    try {
+      const fromuserid = req.params.requestid;
+      const status = req.params.status;
+      const allowedStatus = ["accepted", "rejected"];
+      const Request = await ConnectionRequest.findOne({
+        fromuserid,
+        touserid : req.userid,
+        status: "interested",
+      });
+      if (!Request) {
+        throw new Error("Connection Request not found");
+      }
+      if (!allowedStatus.includes(status)) {
+        throw new Error("Status not allowed");
+      }
+      Request.status = status;
+      const data = await Request.save();
+      res.status(201).send(`Connection Request ${status}`);
+    } catch (err) {
+      res.status(401).send("ERROR : "+ err);
+    }
+  },
+);
+
+
 
 module.exports = connectionrequestRouter;

@@ -6,11 +6,13 @@ require("dotenv").config();
 const app = express();
 const userRouter = require("./routes/user");
 const connectionrequestRouter = require("./routes/connectionRequest");
+const getuserRouter = require("./routes/getusers");
 
 app.use(express.json());
 app.use(cookieParser());
 app.use("/", userRouter);
 app.use("/", connectionrequestRouter);
+app.use("/", getuserRouter);
 connectDB()
   .then(
     () => console.log("databased Connected successfully"),
